@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Unicorn System Solutions — Operations</title>
+  <meta name="description" content="Business operations app for Unicorn System Solutions: CCTV, Automation, Networking, Solar & Security Systems. Manage jobs, quotations, money, stock, workers, travel plans and follow-ups.">
+  <meta name="theme-color" content="#002168">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph / WhatsApp link preview -->
+  <meta property="og:title" content="Unicorn System Solutions — Operations">
+  <meta property="og:description" content="CCTV · Automation · Networking · Solar · Security Systems — mobile-ready operations workspace.">
+  <meta property="og:image" content="./icons/icon-512.png">
+  <meta property="og:type" content="website">
+
+  <!-- PWA & Mobile App Icons -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Unicorn Ops">
+  <meta name="application-name" content="Unicorn Ops">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Desktop / Tablet Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand" role="button" tabindex="0" onclick="go('dashboard')" onkeydown="if(event.key==='Enter'||event.key===' ')go('dashboard')" title="Go to Dashboard">
+        <div class="brand-logo-wrap">
+          <img class="brand-logo" src="./assets/logo.png" alt="Unicorn System Solutions logo" width="46" height="46">
+        </div>
+        <div class="brand-text">
+          <strong>UNICORN</strong>
+          <small>SYSTEM SOLUTIONS</small>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Workspace</div>
+        <nav class="nav" id="nav">
+          <button class="active" data-page="dashboard" title="Dashboard">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button data-page="jobs" title="Jobs & projects">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11h18M9 15h6"/></svg>
+            <span>Jobs &amp; projects</span>
+          </button>
+          <button data-page="quotations" title="Quotations">
+            <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            <span>Quotations</span>
+          </button>
+          <button data-page="finance" title="Money & expenses">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+            <span>Money &amp; expenses</span>
+          </button>
+          <button data-page="stock" title="Stock">
+            <svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4"/></svg>
+            <span>Stock</span>
+          </button>
+          <button data-page="workers" title="Workers">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5.5a3 3 0 0 1 0 5M18 14a5 5 0 0 1 3 4v2"/></svg>
+            <span>Workers</span>
+          </button>
+          <button data-page="travel" title="Travel plan">
+            <svg viewBox="0 0 24 24"><path d="M3 16 5 9h14l2 7v4h-3v-2H6v2H3zM5 9l2-4h10l2 4M7 13h.01M17 13h.01"/></svg>
+            <span>Travel plan</span>
+          </button>
+          <button data-page="followups" title="Follow-ups">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v12a1 1 0 0 1-1 1H8l-4 3V4Z"/><path d="M8 9h8M8 13h5"/></svg>
+            <span>Follow-ups</span>
+            <em class="nav-badge hidden" id="navBadgeFollowups">0</em>
+          </button>
+        </nav>
+      </div>
+
+      <div class="nav-section nav-section-bottom">
+        <div class="nav-label">Setup</div>
+        <nav class="nav nav-secondary">
+          <button data-page="data" onclick="go('data')" title="Data & Sync">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+            <span>Data &amp; sync</span>
+          </button>
+          <button data-page="install" onclick="go('install')" title="Install Mobile App">
+            <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v6m0 0-2.5-2.5M12 14l2.5-2.5M10 18h4"/></svg>
+            <span>Install app</span>
+          </button>
+        </nav>
+      </div>
+
+      <button class="side-foot" id="sideStorageBtn" type="button" onclick="go('data')" title="View database location & backup">
+        <span class="storage-dot local" id="sideStorageDot"></span>
+        <span class="side-foot-copy">
+          <b id="sideStorageTitle">Local database</b>
+          <span id="sideStorageSub">Saved on this device</span>
+        </span>
+      </button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <img class="mobile-logo" src="./assets/logo.png" alt="Unicorn System Solutions" width="34" height="34" onclick="go('dashboard')">
+          <div class="crumb-wrap">
+            <span class="crumb-brand">UNICORN</span>
+            <span class="crumb-sep">/</span>
+            <b id="crumb">DASHBOARD</b>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="sync-pill" id="syncPill" onclick="go('data')" title="Database storage status">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncPillText">Local DB</span>
+          </span>
+          <button class="btn install-chip hidden" id="installHeaderBtn" type="button" onclick="triggerInstall()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            <span>Install App</span>
+          </button>
+          <span class="today" id="today"></span>
+          <button class="avatar-btn" type="button" onclick="go('install')" title="Unicorn System Solutions — Mobile App">
+            <img src="./assets/logo.png" alt="Unicorn logo" width="32" height="32">
+          </button>
+        </div>
+      </header>
+
+      <div id="updateBanner" class="update-banner hidden" role="status">
+        <span>A newer version of Unicorn Ops is ready.</span>
+        <button class="btn small accent" type="button" onclick="applyAppUpdate()">Refresh now</button>
+      </div>
+
+      <div class="content" id="content">
+        <div class="loading-shell">Loading Unicorn System Solutions workspace...</div>
+      </div>
+
+      <footer class="app-footer no-print">
+        <img src="./assets/logo.png" alt="Unicorn System Solutions" width="22" height="22">
+        <span><strong>Unicorn System Solutions</strong> · CCTV · Automation · Networking · Solar · Security Systems</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation (5 clean thumb-friendly items) -->
+  <nav class="mobile-nav no-print" id="mobileNav" aria-label="Mobile navigation">
+    <button class="active" data-mpage="dashboard" type="button" onclick="go('dashboard')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>
+      <span>Home</span>
+    </button>
+    <button data-mpage="jobs" type="button" onclick="go('jobs')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 11h18"/></svg>
+      <span>Jobs</span>
+    </button>
+    <button data-mpage="finance" type="button" onclick="go('finance')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+      <span>Money</span>
+    </button>
+    <button data-mpage="followups" type="button" onclick="go('followups')">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16v12a1 1 0 0 1-1 1H8l-4 3V4Z"/><path d="M8 9h8M8 13h5"/></svg>
+      <span>Follow-up</span>
+      <em class="m-badge hidden" id="mobileBadgeFollowups">0</em>
+    </button>
+    <button data-mpage="more" type="button" onclick="openMoreMenu()">
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Mobile "More" Drawer Sheet -->
+  <div class="sheet-backdrop" id="moreSheet" onclick="if(event.target===this)closeMoreMenu()">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="More sections">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-brand">
+          <img src="./assets/logo.png" alt="Unicorn logo" width="40" height="40">
+          <div>
+            <strong>Unicorn System Solutions</strong>
+            <small>CCTV · Automation · Networking · Solar · Security</small>
+          </div>
+        </div>
+        <button class="close" type="button" onclick="closeMoreMenu()" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="sheet-grid">
+        <button type="button" onclick="go('quotations');closeMoreMenu()">
+          <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          <span>Quotations</span>
+        </button>
+        <button type="button" onclick="go('stock');closeMoreMenu()">
+          <svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>
+          <span>Stock</span>
+        </button>
+        <button type="button" onclick="go('workers');closeMoreMenu()">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5.5a3 3 0 0 1 0 5M18 14a5 5 0 0 1 3 4v2"/></svg>
+          <span>Workers</span>
+        </button>
+        <button type="button" onclick="go('travel');closeMoreMenu()">
+          <svg viewBox="0 0 24 24"><path d="M3 16 5 9h14l2 7v4h-3v-2H6v2H3zM5 9l2-4h10l2 4"/></svg>
+          <span>Travel plan</span>
+        </button>
+        <button type="button" onclick="go('data');closeMoreMenu()">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          <span>Data &amp; sync</span>
+        </button>
+        <button type="button" class="sheet-highlight" onclick="go('install');closeMoreMenu()">
+          <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v6m0 0-2.5-2.5M12 14l2.5-2.5M10 18h4"/></svg>
+          <span>Install app</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Add / Edit Modal -->
+  <div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Add record</h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+        <button class="close" type="button" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <form id="recordForm">
+        <div class="form-grid" id="formFields"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn primary" type="submit" id="modalSubmitBtn">Save record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Action / Payment / Confirm Modal -->
+  <div class="modal-backdrop" id="actionModal" onclick="if(event.target===this)closeActionModal()">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="actionModalTitle">Confirm</h2>
+          <p class="modal-sub" id="actionModalSub"></p>
+        </div>
+        <button class="close" type="button" onclick="closeActionModal()" aria-label="Close">&times;</button>
+      </div>
+      <div id="actionModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Printable Document Container (only visible when printing) -->
+  <div id="printArea" class="print-only"></div>
+
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
