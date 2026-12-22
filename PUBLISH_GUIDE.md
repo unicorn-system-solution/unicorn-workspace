@@ -72,8 +72,8 @@ Security note: `supabase-schema.sql` enables strict **Row Level Security (RLS)**
 | `app.js` | All 8 business modules + Data & Sync + Install App + quick actions |
 | `manifest.webmanifest` | Mobile install manifest + icons + home-screen shortcuts |
 | `sw.js` | Service Worker for fast loading & offline support |
-| `assets/logo.png` | Clean circular logo extracted from `logo.jpeg` |
-| `icons/*` | App icons (`192`, `512`, maskable, Apple Touch Icon, favicons) |
+| `logo.png` | Clean circular logo extracted from `logo.jpeg` |
+| `icon-*.png`, `apple-touch-icon.png`, `favicon-*.png` | App icons (`192`, `512`, maskable, Apple Touch Icon, favicons) |
 | `supabase-schema.sql` | One-time PostgreSQL table + RLS policies for optional cloud sync |
 | `netlify.toml`, `vercel.json`, `_headers` | Publish-ready security & cache headers |
 | `unicorn-system-solutions.html` | Redirects seamlessly to `index.html` |

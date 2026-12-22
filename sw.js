@@ -1,19 +1,18 @@
-const CACHE_NAME = 'unicorn-ops-v3';
+const CACHE_NAME = 'unicorn-ops-v5';
 const PRECACHE_ASSETS = [
   './',
-  './index.html',
   './styles.css',
   './db.js',
   './app.js',
   './manifest.webmanifest',
-  './assets/logo.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-192.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png',
-  './icons/favicon-16.png'
+  './logo.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-192.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './favicon-32.png',
+  './favicon-16.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -75,7 +74,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res && res.ok) {
+        if (res && res.ok && !res.redirected && res.type === 'basic') {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
@@ -84,7 +83,7 @@ self.addEventListener('fetch', (event) => {
       .catch(() =>
         caches.match(req).then((cached) => {
           if (cached) return cached;
-          if (req.mode === 'navigate') return caches.match('./index.html');
+          if (req.mode === 'navigate') return caches.match('./');
           return new Response('Offline', { status: 503, statusText: 'Offline' });
         })
       )

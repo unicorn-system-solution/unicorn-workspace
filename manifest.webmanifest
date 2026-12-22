@@ -3,7 +3,7 @@
   "short_name": "Unicorn Ops",
   "description": "Mobile-ready business operations workspace for Unicorn System Solutions (CCTV, Automation, Networking, Solar & Security Systems).",
   "id": "./",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
@@ -14,25 +14,25 @@
   "lang": "en-IN",
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-maskable-192.png",
+      "src": "./icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./icons/icon-maskable-512.png",
+      "src": "./icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -43,29 +43,29 @@
       "name": "New Job",
       "short_name": "Add Job",
       "description": "Add a new installation or service job",
-      "url": "./index.html?page=jobs&action=add",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "url": "./?page=jobs&action=add",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "New Quotation",
       "short_name": "Quotation",
       "description": "Create a new customer quotation",
-      "url": "./index.html?page=quotations&action=add",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "url": "./?page=quotations&action=add",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Money Entry",
       "short_name": "Money",
       "description": "Record income or expense",
-      "url": "./index.html?page=finance&action=add",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "url": "./?page=finance&action=add",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Follow-up",
       "short_name": "Follow-up",
       "description": "Add a customer follow-up reminder",
-      "url": "./index.html?page=followups&action=add",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+      "url": "./?page=followups&action=add",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

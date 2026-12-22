@@ -475,7 +475,7 @@
     return `
       <div class="brand-banner">
         <div class="brand-banner-left">
-          <div class="banner-logo-ring"><img src="./assets/logo.png" alt="Unicorn System Solutions logo"></div>
+          <div class="banner-logo-ring"><img src="./logo.png" alt="Unicorn System Solutions logo"></div>
           <div class="brand-banner-copy">
             <h2>Unicorn System Solutions</h2>
             <p>Marketing &amp; Operations Workspace · ${esc(fmtDate(todayStr))}</p>
@@ -1305,10 +1305,17 @@
   }
 
   // ===== Install Mobile App Page =====
+  function isInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /WhatsApp|FBAN|FBAV|Instagram|Line\/|Telegram|wv\)/i.test(ua);
+  }
+
   function renderInstallPage() {
     const installed = isStandaloneMode();
-    const isFile = location.protocol === 'file:';
-    const liveUrl = isFile ? 'https://your-published-url.netlify.app/' : (location.origin + location.pathname);
+    const isFile = location.protocol === 'file:' || location.protocol === 'content:';
+    const isInsecureHttp = location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname);
+    const inApp = isInAppBrowser();
+    const liveUrl = (isFile || isInsecureHttp) ? (isFile ? 'https://your-published-url.netlify.app/' : location.href) : (location.origin + location.pathname.replace(/index\.html$/i, ''));
 
     return `
       ${pageHead(
@@ -1319,7 +1326,7 @@
 
       <div class="install-hero">
         <div class="phone-icon-preview">
-          <div class="phone-app-tile"><img src="./assets/logo.png" alt="Unicorn Ops mobile app icon"></div>
+          <div class="phone-app-tile"><img src="./logo.png" alt="Unicorn Ops mobile app icon"></div>
           <span>Unicorn Ops</span>
         </div>
         <div>
@@ -1335,7 +1342,9 @@
             <button class="btn secondary" type="button" id="copyAppUrlBtn">Copy Website Link</button>
             <a class="btn wa" href="${esc(waHref('', `Unicorn System Solutions App link: ${liveUrl}`))}" target="_blank" rel="noopener">Share Link on WhatsApp</a>
           </div>
-          ${isFile ? `<div class="notice warn"><b>Publish first to enable mobile install:</b> You are currently opening this file directly from your computer (<span class="code-chip">file://</span>). Once uploaded to a free HTTPS host like Netlify, Vercel, or Cloudflare Pages (see <span class="code-chip">PUBLISH_GUIDE.md</span>), phones can install the icon directly from your link!</div>` : ''}
+          ${isFile ? `<div class="notice warn"><b>Publish first to enable mobile install:</b> You are opening this file directly (<span class="code-chip">${esc(location.protocol)}</span>). Android cannot install local HTML files — upload this folder to a free HTTPS host like Netlify Drop, Vercel, or Cloudflare Pages first.</div>` : ''}
+          ${isInsecureHttp ? `<div class="notice warn"><b>HTTPS required for Android install:</b> You are on <span class="code-chip">http://</span>. Publish to an <span class="code-chip">https://</span> URL (like Netlify Drop or Vercel) so Android Chrome allows installing the app.</div>` : ''}
+          ${inApp ? `<div class="notice warn"><b>Open in Google Chrome:</b> You opened this link inside an in-app browser (WhatsApp/Instagram/viewer). Tap the <b>⋮</b> menu at the top right and select <b>Open in Chrome</b>, then install from Chrome!</div>` : ''}
         </div>
       </div>
 
@@ -1345,7 +1354,7 @@
           <ol class="step-list">
             <li><span class="step-num">1</span><span>Open your published website link in <b>Google Chrome</b> on your Android phone.</span></li>
             <li><span class="step-num">2</span><span>Tap <b>Install App Now</b> above, or tap the <b>⋮ (three dots)</b> menu at top-right.</span></li>
-            <li><span class="step-num">3</span><span>Choose <b>Add to Home screen</b> → <b>Install app</b>. The Unicorn logo icon appears on your phone!</span></li>
+            <li><span class="step-num">3</span><span>Choose <b>Add to Home screen</b> → <b>Install app</b> (or <b>Create shortcut</b> if install is blocked). Also make sure you are <b>not</b> in Incognito mode or inside WhatsApp's built-in browser!</span></li>
           </ol>
         </section>
 
@@ -1394,20 +1403,28 @@
 
   async function triggerInstall() {
     if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      updateBadgesAndStatus();
-      if (outcome === 'accepted') toast('Installing Unicorn Ops app!', { type: 'good' });
+      try {
+        await deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        updateBadgesAndStatus();
+        if (outcome === 'accepted') toast('Installing Unicorn Ops app!', { type: 'good' });
+      } catch (_) {
+        deferredInstallPrompt = null;
+        go('install');
+        toast('Use Chrome menu (⋮) → Add to Home screen → Install or Create shortcut.');
+      }
       return;
     }
     go('install');
     if (isIos()) {
       toast('In Safari, tap Share → Add to Home Screen.');
-    } else if (location.protocol === 'file:') {
+    } else if (isInAppBrowser()) {
+      toast('Tap ⋮ → Open in Chrome first, then install.');
+    } else if (location.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(location.hostname)) {
       toast('Publish over HTTPS first to install on mobile.');
     } else {
-      toast('Open browser menu (⋮) → Install app / Add to Home screen.');
+      toast('Open Chrome menu (⋮) → Add to Home screen → Install / Create shortcut.');
     }
   }
   window.triggerInstall = triggerInstall;
@@ -1661,7 +1678,7 @@
     printEl.innerHTML = `
       <div class="print-header">
         <div class="print-brand">
-          <img src="./assets/logo.png" alt="Unicorn System Solutions">
+          <img src="./logo.png" alt="Unicorn System Solutions">
           <div>
             <h1>UNICORN SYSTEM SOLUTIONS</h1>
             <p>Marketing · CCTV · Automation · Networking · Solar · Security Systems</p>
